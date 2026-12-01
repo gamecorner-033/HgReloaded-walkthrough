@@ -1,0 +1,34 @@
+{
+  "version": "HeartGold Reloaded v9.5+",
+  "statics": [
+    {
+      "pokemon": "Shiny Galarian Slowpoke",
+      "species": "SPECIES_SLOWPOKE",
+      "chapter": "part-2",
+      "location": "Slowpoke Well",
+      "level": "Custom Static",
+      "notes": "Guaranteed Shiny Galarian Slowpoke static overworld encounter added inside Slowpoke Well (Overworld Sprite Tag 1798). Evolves with Galarica Cuff (Slowbro-G) or Galarica Wreath (Slowking-G)."
+    },
+    {
+      "pokemon": "Regice",
+      "species": "SPECIES_REGICE",
+      "chapter": "part-8",
+      "location": "Cave Basement",
+      "level": "Static Legendary",
+      "notes": "Custom static Legendary encounter placed in the cave basement. Bring status moves and plenty of Ultra/Dusk Balls!"
+    }
+  ],
+  "custom_marts": [
+    {
+      "location": "Expanded Poké Marts",
+      "items": [
+        "Tart Apple (200₽) — Evolves Applin into Flapple",
+        "Sweet Apple (200₽) — Evolves Applin into Appletun",
+        "Syrupy Apple (500₽) — Evolves Applin into Dipplin",
+        "Cracked Pot (9000₽) — Evolves Sinistea into Polteageist",
+        "Metal Alloy (3000₽) — Evolves Duraludon into Archaludon",
+        "Galarica Cuff (1500₽) — Evolves Galarian Slowpoke into Galarian Slowbro"
+      ]
+    }
+  ]
+}

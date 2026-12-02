@@ -308,7 +308,8 @@ function buildMainNav() {
     <a data-id="evos" onclick="navigate('evos')">✨ Evolutions</a>
     <a data-id="marts" onclick="navigate('marts')">🛒 Poké Marts &amp; TMs</a>
     <a data-id="statics" onclick="navigate('statics')">⭐ Static Encounters</a>
-    <a data-id="part-1" onclick="navigate('part-1')">🗺️ Walkthrough</a>`;
+    <a data-id="part-1" onclick="navigate('part-1')">🗺️ Walkthrough</a>
+    <a data-id="roadmap" onclick="navigate('roadmap')">🚀 Roadmap</a>`;
 }
 
 function buildSidebar() {
@@ -320,7 +321,8 @@ function buildSidebar() {
     <a data-id="locator" onclick="navigate('locator')">🔍 Wild Pokémon Locator</a>
     <a data-id="evos" onclick="navigate('evos')">✨ Evolution Guide</a>
     <a data-id="marts" onclick="navigate('marts')">🛒 Poké Mart &amp; TM Guide</a>
-    <a data-id="statics" onclick="navigate('statics')">⭐ Static Encounters</a>`;
+    <a data-id="statics" onclick="navigate('statics')">⭐ Static Encounters</a>
+    <a data-id="roadmap" onclick="navigate('roadmap')">🚀 Development Roadmap</a>`;
 
   let lastRegion = "";
   for (const ch of DATA.chapters) {
@@ -359,6 +361,7 @@ function navigate(id, pushHist = true) {
   else if (id === "evos") renderEvos("");
   else if (id === "marts") renderMarts("");
   else if (id === "statics") renderStatics();
+  else if (id === "roadmap") renderRoadmap();
   else if (id.startsWith("mon:")) renderPokemonPage(id.slice(4));
   else if (id.startsWith("ab:")) renderAbilityDetail(id.slice(3));
   else renderChapter(id);
@@ -705,6 +708,7 @@ function renderOverview() {
         <div class="quick-card" onclick="navigate('evos')"><span class="qc-title">✨ Evolutions</span><span class="qc-sub">Modern items &amp; methods</span></div>
         <div class="quick-card" onclick="navigate('marts')"><span class="qc-title">🛒 Poké Marts &amp; TMs</span><span class="qc-sub">47 Mega Stones · 92 TMs</span></div>
         <div class="quick-card" onclick="navigate('statics')"><span class="qc-title">⭐ Static Encounters</span><span class="qc-sub">Custom statics &amp; special marts</span></div>
+        <div class="quick-card" onclick="navigate('roadmap')"><span class="qc-title">🚀 Roadmap</span><span class="qc-sub">Upcoming quests, Kanto, DexNav &amp; online</span></div>
       </div>
     </div>
 
@@ -784,6 +788,95 @@ function renderStatics() {
       </div>
     </details>
     ${martBlocks}`;
+}
+
+// ===== PUBLIC DEVELOPMENT ROADMAP VIEW =====
+function renderRoadmap() {
+  const phases = [
+    {
+      ver: "v0.96",
+      badge: "Current · In Testing",
+      badgeClass: "crimson",
+      title: "Trainer Revamp, Wild Expansion, Poké Marts & Pokédex Search",
+      summary: "The foundation update modernizing encounters, trainer difficulty, shops, and Gen 1–9 Pokédex usability.",
+      items: [
+        "All 16 Gym Leaders, 16 Fighting Dojo rematches, Elite Four, 40 story bosses, and 623 regular trainers revamped with modern movesets, abilities, Mega Evolutions, and progressive Kanto scaling.",
+        "Expanded wild encounters across Johto & Kanto (561 wild species + 38 regional forms — 725 obtainable through evolution).",
+        "Overhauled Poké Marts: expanded general mart, 92 TMs scattered across towns, all 47 Mega Stones, Nature Mints, evolution items at department stores/malls, and rare specialty vendor items.",
+        "Fixed in-game Pokédex Search crashes and expanded Search sort/filter lists to include all 1,025 Gen 1–9 Pokémon."
+      ]
+    },
+    {
+      ver: "v0.97",
+      badge: "Planned · Next Up",
+      badgeClass: "",
+      title: "Living World — Ambient Overworld Pokémon, Static Encounters & Quests",
+      summary: "Bringing towns, routes, and hidden landmarks to life with visible Pokémon and rewarding side content.",
+      items: [
+        "Ambient Overworld Pokémon: interactable wild and partner Pokémon across Johto & Kanto towns and routes (docks, farms, forests, shrines, and cities).",
+        "Expanded Static Encounters: new curated static encounters across both regions, including regional variants, rare Pokémon, and special shiny showcases.",
+        "Town-to-Town Side Quests: multi-step quests rewarding rare items, Mega Stones, Move Tutor unlocks, and hidden encounters."
+      ]
+    },
+    {
+      ver: "v0.98",
+      badge: "Planned",
+      badgeClass: "",
+      title: "Kanto Overhaul — Team Rocket Paradox Story Arc & Cross-Region Quests",
+      summary: "Turning Kanto from a quick badge rush into a full, lively second act connected back to Johto.",
+      items: [
+        "Main Kanto Storyline: surviving Team Rocket operatives hijack Kanto landmarks (Power Plant, Silph Co., Cerulean Cave, Cinnabar, and more) in an effort to lure and capture overpowered Pokémon and Paradox anomalies.",
+        "Revitalized Kanto Locations: populated Viridian Forest, Mt. Moon, Cerulean Cave, Rock Tunnel, Seafoam Islands, Cinnabar Island, and Mt. Silver with new trainers, NPCs, ambient Pokémon, and boss encounters.",
+        "Cross-Region Quests (Kanto ↔ Johto): back-and-forth side quests sending you between Kanto and Johto via the Magnet Train, S.S. Aqua, and Tohjo Falls."
+      ]
+    },
+    {
+      ver: "v0.99",
+      badge: "Planned",
+      badgeClass: "",
+      title: "Overworld Wild Encounters & DexNav",
+      summary: "Modern encounter exploration paired with a clean, non-overwhelming overworld pacing.",
+      items: [
+        "Balanced Overworld Encounters: restrained roaming Pokémon spawning naturally in grass/water alongside a reduced random tall-grass encounter rate so both styles coexist comfortably.",
+        "DexNav Scanner: target specific species on your current route, build Search Level and encounter chains, and unlock boosted odds for Hidden Abilities, Egg Moves, guaranteed 31 IVs, held items, and Shinies."
+      ]
+    },
+    {
+      ver: "v1.0+",
+      badge: "Future · Experimental",
+      badgeClass: "",
+      title: "Custom-Server Live Online Multiplayer",
+      summary: "Expanding online play beyond battles and trades using HeartGold Reloaded's custom server backend.",
+      items: [
+        "Live Wi-Fi Club / Online Hub: see other connected players walking around the Wi-Fi Club in real time and interact directly to battle or trade.",
+        "Live Overworld Multiplayer (Johto & Kanto): server-tracked map & proximity streaming so you can see nearby players exploring the same area (with pass-through movement and Public / Friends-Only / Off toggles).",
+        "Note: Online features require DS Wi-Fi-capable hardware or emulators (real DS/3DS or melonDS); offline play remains 100% supported everywhere."
+      ]
+    }
+  ];
+
+  document.getElementById("main").innerHTML = `
+    <div class="chapter-head">
+      <div class="pill-row">
+        <span class="pill crimson">Public Roadmap</span>
+        <span class="pill">v0.96 → v1.0+</span>
+      </div>
+      <h2>🚀 HeartGold Reloaded — Development Roadmap</h2>
+      <p style="margin:0;color:var(--muted);">What's live now and what's planned next for Pokémon HeartGold Reloaded. Milestones are subject to change as features are built and playtested.</p>
+    </div>
+    ${phases.map(ph => `
+      <details class="wiki-box" open>
+        <summary>
+          <span><strong>${esc(ph.ver)}</strong> — ${esc(ph.title)}</span>
+          <span class="pill ${ph.badgeClass}" style="font-size:.72rem;padding:2px 9px;">${esc(ph.badge)}</span>
+        </summary>
+        <div class="wiki-inner">
+          <p style="margin:0 0 10px;color:var(--muted);">${esc(ph.summary)}</p>
+          <ul style="margin:0 0 0 18px;padding:0;line-height:1.6;">
+            ${ph.items.map(it => `<li style="margin-bottom:5px;">${esc(it)}</li>`).join("")}
+          </ul>
+        </div>
+      </details>`).join("")}`;
 }
 
 function renderAreaBox(a) {

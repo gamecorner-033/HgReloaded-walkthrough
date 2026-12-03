@@ -309,6 +309,7 @@ function buildMainNav() {
     <a data-id="marts" onclick="navigate('marts')">🛒 Poké Marts &amp; TMs</a>
     <a data-id="statics" onclick="navigate('statics')">⭐ Static Encounters</a>
     <a data-id="part-1" onclick="navigate('part-1')">🗺️ Walkthrough</a>
+    <a data-id="pokeflower" onclick="navigate('pokeflower')">🌸 PokeFlower</a>
     <a data-id="roadmap" onclick="navigate('roadmap')">🚀 Roadmap</a>`;
 }
 
@@ -322,6 +323,7 @@ function buildSidebar() {
     <a data-id="evos" onclick="navigate('evos')">✨ Evolution Guide</a>
     <a data-id="marts" onclick="navigate('marts')">🛒 Poké Mart &amp; TM Guide</a>
     <a data-id="statics" onclick="navigate('statics')">⭐ Static Encounters</a>
+    <a data-id="pokeflower" onclick="navigate('pokeflower')">🌸 PokeFlower Emulator</a>
     <a data-id="roadmap" onclick="navigate('roadmap')">🚀 Development Roadmap</a>`;
 
   let lastRegion = "";
@@ -361,6 +363,7 @@ function navigate(id, pushHist = true) {
   else if (id === "evos") renderEvos("");
   else if (id === "marts") renderMarts("");
   else if (id === "statics") renderStatics();
+  else if (id === "pokeflower") renderPokeFlower();
   else if (id === "roadmap") renderRoadmap();
   else if (id.startsWith("mon:")) renderPokemonPage(id.slice(4));
   else if (id.startsWith("ab:")) renderAbilityDetail(id.slice(3));
@@ -708,7 +711,17 @@ function renderOverview() {
         <div class="quick-card" onclick="navigate('evos')"><span class="qc-title">✨ Evolutions</span><span class="qc-sub">Modern items &amp; methods</span></div>
         <div class="quick-card" onclick="navigate('marts')"><span class="qc-title">🛒 Poké Marts &amp; TMs</span><span class="qc-sub">47 Mega Stones · 92 TMs</span></div>
         <div class="quick-card" onclick="navigate('statics')"><span class="qc-title">⭐ Static Encounters</span><span class="qc-sub">Custom statics &amp; special marts</span></div>
+        <div class="quick-card" onclick="navigate('pokeflower')"><span class="qc-title">🌸 PokeFlower</span><span class="qc-sub">Single-screen DS emulator &amp; companion</span></div>
         <div class="quick-card" onclick="navigate('roadmap')"><span class="qc-title">🚀 Roadmap</span><span class="qc-sub">Upcoming quests, Kanto, DexNav &amp; online</span></div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-bottom:16px;">
+      <h3 style="margin:0 0 6px;">🌸 Play with PokeFlower (Recommended Emulator &amp; Companion)</h3>
+      <p style="margin:0 0 10px;color:var(--muted);">HeartGold Reloaded is natively supported by <strong>PokeFlower</strong> — our custom emulator &amp; live companion for <strong>Android, iOS, and Windows</strong> featuring single-screen DS play with automatic touch-screen popups, steady 1× music during fast-forward, and full Gen 1–9 party/battle overlays.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button class="tab-btn active" onclick="navigate('pokeflower')">🌸 Setup &amp; Features Guide</button>
+        <a class="tab-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="https://github.com/gamecorner-033/Pokeflower-hgreloaded/releases/latest" target="_blank" rel="noopener noreferrer">⬇️ Download Latest Release</a>
       </div>
     </div>
 
@@ -827,6 +840,116 @@ function renderStatics() {
       </div>
     </details>
     ${martBlocks}`;
+}
+
+// ===== POKEFLOWER EMULATOR & COMPANION VIEW =====
+function copyPokeFlowerSource(btn) {
+  const url = "https://github.com/gamecorner-033/Pokeflower-hgreloaded/releases/latest/download/source.json";
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = "✅ Copied Source URL!";
+      setTimeout(() => { btn.textContent = orig; }, 2200);
+    });
+  } else {
+    window.prompt("Copy AltStore / SideStore Source URL:", url);
+  }
+}
+
+function renderPokeFlower() {
+  const releasesUrl = "https://github.com/gamecorner-033/Pokeflower-hgreloaded/releases/latest";
+  const repoUrl = "https://github.com/gamecorner-033/Pokeflower-hgreloaded";
+  const sourceUrl = "https://github.com/gamecorner-033/Pokeflower-hgreloaded/releases/latest/download/source.json";
+
+  document.getElementById("main").innerHTML = `
+    <div class="chapter-head">
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+        <span class="pill crimson">Recommended Emulator</span>
+        <span class="pill gold">Android · iOS · Windows</span>
+        <span class="pill">Native Gen 1–9 Companion</span>
+      </div>
+      <h2>🌸 PokeFlower — Official HeartGold Reloaded Companion &amp; Emulator</h2>
+      <p style="margin:0 0 12px;color:var(--muted);"><strong>PokeFlower</strong> is our custom fork of PokeDaisy tailored specifically for <strong>Pokémon HeartGold Reloaded</strong>. It natively recognizes all 1,025 Gen 1–9 species, regional forms, custom abilities, moves, items, and Poké Marts while delivering a seamless single-screen DS experience.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <a class="tab-btn active" style="text-decoration:none;display:inline-flex;align-items:center;" href="${releasesUrl}" target="_blank" rel="noopener noreferrer">⬇️ Download Latest Release</a>
+        <a class="tab-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="${repoUrl}" target="_blank" rel="noopener noreferrer">💻 GitHub Repository</a>
+      </div>
+    </div>
+
+    <details class="wiki-box" open>
+      <summary>✨ Why Play HeartGold Reloaded on PokeFlower?</summary>
+      <div class="wiki-inner">
+        <div class="dir-grid">
+          <div class="dir-col">
+            <h3>📱 Single-Screen DS Experience</h3>
+            <ul style="margin:6px 0 0 18px;padding:0;line-height:1.65;">
+              <li>Play full-screen on phones, handhelds, and tablets without cramped dual-screen layouts.</li>
+              <li><strong>Automatic Touch-Screen Display:</strong> Bottom screen opens automatically for battles, menus, Yes/No prompts, Poké Marts, and scripts — no manual screen-swapping required.</li>
+              <li>Works cleanly with both touch controls and physical controllers.</li>
+            </ul>
+          </div>
+          <div class="dir-col">
+            <h3>🎵 Steady 1× Music During Fast-Forward</h3>
+            <ul style="margin:6px 0 0 18px;padding:0;line-height:1.65;">
+              <li><strong>STEADY FF Music:</strong> Keeps HeartGold Reloaded's soundtrack playing at normal 1× tempo and pitch even when running at 2×–4× or uncapped fast-forward.</li>
+              <li>Supported on both <strong>DSperate</strong> and <strong>melonDS</strong> cores across Android and iOS.</li>
+            </ul>
+          </div>
+          <div class="dir-col">
+            <h3>🧠 Live Companion &amp; Save Safety</h3>
+            <ul style="margin:6px 0 0 18px;padding:0;line-height:1.65;">
+              <li>Real-time party HUD, Gen 1–9 species icons, live battle type matchups, and move details.</li>
+              <li>Automatic dated save backups (<code>pokedaisy-backups</code>) before state loads.</li>
+              <li>Clean, ad-free fork with zero donation popups.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details class="wiki-box" open>
+      <summary>⬇️ Downloads &amp; Platform Setup</summary>
+      <div class="wiki-inner">
+        <div class="dir-grid">
+          <div class="dir-col">
+            <h3>🤖 Android (Phones &amp; Handhelds)</h3>
+            <ul style="margin:6px 0 0 18px;padding:0;line-height:1.65;">
+              <li>Download <code>PokeFlower-*.apk</code> from <a href="${releasesUrl}" target="_blank" rel="noopener noreferrer">GitHub Releases</a> and install on your Android phone, tablet, or handheld (AYANEO, Retroid, Odin, etc.).</li>
+              <li>Includes both <strong>DSperate</strong> (high-speed JIT core) and <strong>melonDS</strong>.</li>
+              <li>Point PokeFlower to your patched HeartGold Reloaded <code>.nds</code> ROM folder and play.</li>
+            </ul>
+          </div>
+          <div class="dir-col">
+            <h3>🍎 iOS (iPhone &amp; iPad — iOS 16+)</h3>
+            <ul style="margin:6px 0 0 18px;padding:0;line-height:1.65;">
+              <li>Download <code>PokeFlower-*.ipa</code> from <a href="${releasesUrl}" target="_blank" rel="noopener noreferrer">GitHub Releases</a> and sideload using <strong>SideStore</strong>, <strong>AltStore</strong>, or <strong>Sideloadly</strong>.</li>
+              <li>Or add the live AltStore / SideStore source feed for one-tap updates:</li>
+            </ul>
+            <div style="margin-top:8px;padding:8px;border-radius:8px;background:var(--surface2);border:1px solid var(--border);font-size:12px;word-break:break-all;">
+              <code>${sourceUrl}</code>
+            </div>
+            <button class="tab-btn" style="margin-top:8px;" onclick="copyPokeFlowerSource(this)">📋 Copy AltStore / SideStore Source URL</button>
+          </div>
+          <div class="dir-col">
+            <h3>🖥️ Windows (Desktop)</h3>
+            <ul style="margin:6px 0 0 18px;padding:0;line-height:1.65;">
+              <li>Download <code>PokeFlower-*-windows-x86_64.zip</code> from <a href="${releasesUrl}" target="_blank" rel="noopener noreferrer">GitHub Releases</a>.</li>
+              <li>Extract anywhere and launch the portable executable — no installer required.</li>
+              <li>Drop your patched HeartGold Reloaded <code>.nds</code> ROM (and optional <code>.sav</code>) right in.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <div class="callout">
+      <h3>📌 Compatibility &amp; Setup Notes</h3>
+      <ul style="margin:6px 0 0 18px;padding:0;line-height:1.65;">
+        <li><strong>Recommended ROM Version:</strong> Use <strong>HeartGold Reloaded v0.96.1.1</strong> or newer (fixes a Main RAM overflow that affected DSperate and real DS hardware on the Save Select screen).</li>
+        <li><strong>Save Compatibility:</strong> Standard 512 KB HeartGold <code>.sav</code> files work seamlessly between PokeFlower, melonDS, DeSmuME, and real DS/3DS hardware.</li>
+        <li><strong>Online WFC Play:</strong> Custom WFC trading/battling requires DS Wi-Fi support (melonDS or real DS/3DS); offline play works identically across every PokeFlower core.</li>
+      </ul>
+    </div>`;
 }
 
 // ===== PUBLIC DEVELOPMENT ROADMAP VIEW =====

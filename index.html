@@ -718,7 +718,7 @@ function renderOverview() {
 
     <div class="callout" style="margin-bottom:16px;">
       <h3 style="margin:0 0 6px;">🌸 Play with PokeFlower (Recommended Emulator &amp; Companion)</h3>
-      <p style="margin:0 0 10px;color:var(--muted);">HeartGold Reloaded is natively supported by <strong>PokeFlower</strong> — our custom emulator &amp; live companion for <strong>Android, iOS, and Windows</strong> featuring single-screen DS play with automatic touch-screen popups, steady 1× music during fast-forward, and full Gen 1–9 party/battle overlays.</p>
+      <p style="margin:0 0 10px;color:var(--muted);">HeartGold Reloaded is natively supported by <strong>PokeFlower</strong> — a custom fork of <a href="https://pokedaisy.com" target="_blank" rel="noopener noreferrer"><strong>PokeDaisy</strong></a> (created by Lidor Itzhari / <code>@lidor30</code>) for <strong>Android, iOS, and Windows</strong> featuring single-screen DS play with automatic touch-screen popups, steady 1× music during fast-forward, and full Gen 1–9 party/battle overlays.</p>
       <div style="display:flex;flex-wrap:wrap;gap:8px;">
         <button class="tab-btn active" onclick="navigate('pokeflower')">🌸 Setup &amp; Features Guide</button>
         <a class="tab-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="https://github.com/gamecorner-033/Pokeflower-hgreloaded/releases/latest" target="_blank" rel="noopener noreferrer">⬇️ Download Latest Release</a>
@@ -869,10 +869,11 @@ function renderPokeFlower() {
         <span class="pill">Native Gen 1–9 Companion</span>
       </div>
       <h2>🌸 PokeFlower — Official HeartGold Reloaded Companion &amp; Emulator</h2>
-      <p style="margin:0 0 12px;color:var(--muted);"><strong>PokeFlower</strong> is our custom fork of PokeDaisy tailored specifically for <strong>Pokémon HeartGold Reloaded</strong>. It natively recognizes all 1,025 Gen 1–9 species, regional forms, custom abilities, moves, items, and Poké Marts while delivering a seamless single-screen DS experience.</p>
+      <p style="margin:0 0 12px;color:var(--muted);"><strong>PokeFlower</strong> is a custom fork of <a href="https://pokedaisy.com" target="_blank" rel="noopener noreferrer"><strong>PokeDaisy</strong></a> (created by Lidor Itzhari / <code>@lidor30</code>), tailored specifically for <strong>Pokémon HeartGold Reloaded</strong>. It builds on PokeDaisy's emulator and companion foundation to natively recognize all 1,025 Gen 1–9 species, regional forms, custom abilities, moves, items, and Poké Marts while delivering a seamless single-screen DS experience.</p>
       <div style="display:flex;flex-wrap:wrap;gap:8px;">
         <a class="tab-btn active" style="text-decoration:none;display:inline-flex;align-items:center;" href="${releasesUrl}" target="_blank" rel="noopener noreferrer">⬇️ Download Latest Release</a>
         <a class="tab-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="${repoUrl}" target="_blank" rel="noopener noreferrer">💻 GitHub Repository</a>
+        <a class="tab-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="https://pokedaisy.com" target="_blank" rel="noopener noreferrer">🌼 Upstream: PokeDaisy</a>
       </div>
     </div>
 
@@ -949,6 +950,11 @@ function renderPokeFlower() {
         <li><strong>Save Compatibility:</strong> Standard 512 KB HeartGold <code>.sav</code> files work seamlessly between PokeFlower, melonDS, DeSmuME, and real DS/3DS hardware.</li>
         <li><strong>Online WFC Play:</strong> Custom WFC trading/battling requires DS Wi-Fi support (melonDS or real DS/3DS); offline play works identically across every PokeFlower core.</li>
       </ul>
+    </div>
+
+    <div class="callout" style="margin-top:14px;">
+      <h3>🙏 Credits &amp; Upstream Project</h3>
+      <p style="margin:6px 0 0;color:var(--muted);line-height:1.65;"><strong>PokeFlower</strong> is an open-source fork of <a href="https://pokedaisy.com" target="_blank" rel="noopener noreferrer"><strong>PokeDaisy</strong></a>, originally created by <strong>Lidor Itzhari (<code>@lidor30</code>)</strong> and the PokeDaisy contributors. Full credit goes to PokeDaisy for the emulator frontend, companion UI, single-screen architecture, and steady fast-forward audio system, as well as the upstream <strong>DSperate</strong>, <strong>melonDS</strong>, and <strong>mGBA</strong> core teams.</p>
     </div>`;
 }
 

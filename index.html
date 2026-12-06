@@ -725,6 +725,21 @@ function renderOverview() {
       </div>
     </div>
 
+    <div class="callout" style="margin-bottom:16px;">
+      <h3 style="margin:0 0 6px;">🌐 Online Battling, Trading &amp; Custom WFC DNS</h3>
+      <p style="margin:0 0 10px;color:var(--muted);">Battle and trade online across <strong>Delta (iOS)</strong>, <strong>melonDS (PC/Mobile)</strong>, and real DS/3DS hardware using our dedicated custom WFC server — or open the built-in <strong>ONLINE</strong> tab in <strong>PokeFlower</strong> for the live Lobby, GTS, Wonder Trade, and Leaderboard (auto-connected, no DNS setup needed in PokeFlower!).</p>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:8px;">
+        <div style="padding:7px 12px;border-radius:8px;background:var(--surface2);border:1px solid var(--border);font-size:14px;">
+          <strong>Primary DNS:</strong> <code>150.136.49.161</code> &nbsp;·&nbsp; <strong>Secondary DNS:</strong> <code>0.0.0.0</code>
+        </div>
+        <button class="tab-btn active" onclick="copyWfcDns(this)">📋 Copy DNS</button>
+      </div>
+      <div style="font-size:12.5px;color:var(--muted);line-height:1.55;">
+        <strong>Delta (iOS):</strong> Settings → Nintendo DS → WFC Server → Custom → <code>150.136.49.161</code> &nbsp;|&nbsp;
+        <strong>melonDS:</strong> Title Screen → Nintendo WFC Settings → Primary DNS <code>150.136.49.161</code>
+      </div>
+    </div>
+
     <details class="wiki-box" open>
       <summary>⚙️ Core Engine &amp; Quality-of-Life Features (Powered by hg-engine)</summary>
       <div class="wiki-inner">
@@ -861,6 +876,21 @@ function copyPokeFlowerSource(btn) {
   }
 }
 
+function copyWfcDns(btn) {
+  const dns = "150.136.49.161";
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(dns).then(() => {
+      const prev = btn.textContent;
+      btn.textContent = "✅ Copied 150.136.49.161!";
+      setTimeout(() => { btn.textContent = prev; }, 2200);
+    }).catch(() => {
+      window.prompt("Copy Custom WFC Primary DNS:", dns);
+    });
+  } else {
+    window.prompt("Copy Custom WFC Primary DNS:", dns);
+  }
+}
+
 function renderPokeFlower() {
   const releasesUrl = "https://github.com/gamecorner-033/Pokeflower-hgreloaded/releases/latest";
   const repoUrl = "https://github.com/gamecorner-033/Pokeflower-hgreloaded";
@@ -953,7 +983,7 @@ function renderPokeFlower() {
       <ul style="margin:6px 0 0 18px;padding:0;line-height:1.65;">
         <li><strong>Recommended ROM Version:</strong> Use <strong>HeartGold Reloaded v0.96.1.1</strong> or newer (fixes a Main RAM overflow that affected DSperate and real DS hardware on the Save Select screen).</li>
         <li><strong>Save Compatibility:</strong> Standard 512 KB HeartGold <code>.sav</code> files work seamlessly between PokeFlower, melonDS, DeSmuME, and real DS/3DS hardware.</li>
-        <li><strong>Online WFC Play:</strong> Custom WFC trading/battling requires DS Wi-Fi support (melonDS or real DS/3DS); offline play works identically across every PokeFlower core.</li>
+        <li><strong>Online WFC &amp; Custom DNS:</strong> Use Primary DNS <code>150.136.49.161</code> (Secondary <code>0.0.0.0</code>) in <strong>Delta (iOS)</strong>, <strong>melonDS</strong>, or real DS/3DS hardware for online Wi-Fi Club battles &amp; trades. PokeFlower's built-in <strong>ONLINE</strong> tab connects to the same server automatically for live Lobby chat, GTS, Wonder Trade, Trade Rooms, and the Badges &amp; Gym Teams Leaderboard. <button class="tab-btn" style="margin-left:6px;padding:3px 9px;font-size:12px;" onclick="copyWfcDns(this)">📋 Copy DNS</button></li>
       </ul>
     </div>
 

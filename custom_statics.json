@@ -1,5 +1,5 @@
 {
-  "version": "HeartGold Reloaded v9.5+",
+  "version": "HeartGold Reloaded v9.7",
   "statics": [
     {
       "pokemon": "Shiny Galarian Slowpoke",
@@ -16,6 +16,14 @@
       "location": "Cave Basement",
       "level": "Static Legendary",
       "notes": "Custom static Legendary encounter placed in the cave basement. Bring status moves and plenty of Ultra/Dusk Balls!"
+    },
+    {
+      "pokemon": "Mew (Under the Truck)",
+      "species": "SPECIES_MEW",
+      "chapter": "part-13",
+      "location": "Vermilion City Harbor",
+      "level": "Lv. 30 Quest Boss",
+      "notes": "Unlocked via 'The Myth of the Truck' multi-map quest: talk to the Old Dockworker in Vermilion, grab the Works Key outside Silph Co. in Saffron City, defeat Sailor Barnaby, then battle/catch Mew on the pier!"
     }
   ],
   "custom_marts": [
